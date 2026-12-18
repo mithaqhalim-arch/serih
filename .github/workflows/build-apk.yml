@@ -26,6 +26,7 @@ jobs:
           npm init -y
           npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6 @capacitor/assets
           npx cap init "الموقف اليومي" com.saria3.roster --web-dir=www
+          node -e "const f='capacitor.config.json',c=require('./'+f);c.plugins={CapacitorHttp:{enabled:true}};c.server={androidScheme:'https'};require('fs').writeFileSync(f,JSON.stringify(c,null,2))"
           npx cap add android
           npx capacitor-assets generate --android
           npx cap sync android
