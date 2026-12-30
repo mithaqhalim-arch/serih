@@ -187,7 +187,8 @@ function renderDoc(){
   fitOne(page);
   const avail=($('#pvs')||pr).clientWidth-16;
   pr.style.zoom=Math.min(1.4,avail/(210*3.7795));
-  const tag=$('#pvTag'); if(tag) tag.textContent=MODE==='all'?'جميع الأفراد':'الكشف اليومي';
+  const tag=$('#pvTag'); if(tag){tag.textContent=MODE==='all'?'جميع الأفراد':'الكشف اليومي';tag.hidden=false}
+  const zv=$('#zv'); if(zv) zv.textContent=TPL.fs+'pt';
   const warn=$('#pvWarn'); if(warn) warn.textContent='';
   DOC=d;
 }

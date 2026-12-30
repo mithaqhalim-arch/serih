@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1b365d">
 <title>الموقف اليومي</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
@@ -220,6 +220,21 @@ body.fixv{overflow:hidden;height:var(--vh,100vh)}body.fixv main{padding:10px 14p
 .kinfo{background:#f1f5f9;border:1px solid var(--ln);border-radius:10px;padding:7px 10px;margin:8px 0 0;font-size:12.5px;color:#16325c;text-align:center}
 .kinfo.warn{background:#fff4e0;border-color:#f3c36b;color:#7a4b00}
 .dg .ck{margin-top:10px;width:100%}
+.pvbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;background:#fff;border-bottom:1px solid var(--ln);z-index:2}
+.pvbar .btn{padding:6px 10px;font-size:13px}
+.zg{display:inline-flex;align-items:center;border:1px solid var(--ln);border-radius:8px;overflow:hidden;background:#f8fafc}
+.zg button{border:0;background:none;padding:5px 9px;cursor:pointer;font-weight:700}
+.zg button:hover{background:#e6ebf0}
+.zg #zv{padding:0 6px;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.pvw{background:#fff4e0;color:#7a4b00;padding:6px 12px;font-size:13px;border-bottom:1px solid #f3c36b;text-align:center}
+.pvbody{flex:1;min-height:0;display:flex;flex-direction:column}
+@media(max-width:560px){
+ .mcs{flex-wrap:wrap;overflow-x:visible}
+ .snk{left:84px}
+ #shifts{grid-template-columns:repeat(2,1fr)}
+ #shifts button.all{grid-column:1/-1;min-height:52px}
+ #shifts button{min-height:66px}
+}
 </style>
 <style id="pgst"></style>
 </head>
@@ -263,11 +278,11 @@ body.fixv{overflow:hidden;height:var(--vh,100vh)}body.fixv main{padding:10px 14p
 </div>
 
 <dialog id="dP"><form class="dg" id="fP" method="dialog"><h2 id="pT">منتسب</h2>
- <label>الاسم الكامل</label><input id="fNm" required>
- <div class="g2"><div><label>الرتبة</label><input id="fRk"></div><div><label>الرقم الإحصائي</label><input id="fID" inputmode="numeric"></div></div>
- <div class="g2"><div><label>الوجبة</label><select id="fCt"></select></div><div><label>الحالة</label><select id="fSt"></select></div></div>
+ <label for="fNm">الاسم الكامل</label><input id="fNm" required>
+ <div class="g2"><div><label for="fRk">الرتبة</label><input id="fRk"></div><div><label for="fID">الرقم الإحصائي</label><input id="fID" inputmode="numeric"></div></div>
+ <div class="g2"><div><label for="fCt">الوجبة</label><select id="fCt"></select></div><div><label for="fSt">الحالة</label><select id="fSt"></select></div></div>
  <input id="fStC" placeholder="اكتب الحالة المخصصة" style="display:none;margin-top:8px">
- <label>الملاحظات</label><input id="fNt">
+ <label for="fNt">الملاحظات</label><input id="fNt">
  <div class="row"><button class="btn pri" type="submit">حفظ</button><button class="btn" type="button" data-close>إلغاء</button></div></form></dialog>
 <dialog id="dT"><form class="dg" id="fT" method="dialog"><h2>نقل منتسب</h2><p id="tN" style="margin:0"></p>
  <label>نقل إلى</label><select id="tC"></select>
@@ -426,7 +441,7 @@ function render(){
 <div class="mpb"><div><div class="mpbi"><div class="mrow">${selH(r)}<input class="nt" data-a="nt" value="${esc(userNote(r))}" placeholder="ملاحظة"></div>
 <div class="mac"><button class="mab q" data-a="mv"><span class="tt">ت</span>تغيير التسلسل</button><button class="mab${dy?' on':''}" data-a="dy">${ic('late')}دوام يومي</button><button class="mab" data-a="ed">${ic('edit')}تعديل</button><button class="mab" data-a="tr">${ic('move')}نقل</button><button class="mab d" data-a="del">${ic('trash')}حذف</button></div></div></div></div></div>`}).join('')||'<div class="emp">لا توجد نتائج مطابقة</div>';
  const orp=rows.filter(r=>!SH.includes(r['الفئة']));$('#orph').hidden=!orp.length;$('#orph').textContent=orp.length?`⚠ ${orp.length} منتسب بدون وجبة (يظهرون في المتفرقة). حدّد وجبتهم من «تعديل» أو «نقل». يمكنك عرضهم باختيار «بدون وجبة» من الفلتر.`:'';
- if(!$('#pv').hidden)renderDoc();setHH();
+ if(!$('#pv').hidden&&window.RosterPrint)RosterPrint.renderDoc();setHH();
 }
 const ncard=(r,i,k)=>{const e=r['الحالة']==='إجازة'?leaveEnd(r):null,d=e?daysLeft(e):null,tag=e?(d<0?'انتهت':d===0?'تنتهي اليوم':d===1?'تنتهي غداً':'باقي '+d+' أيام'):'';
  return `<div class="nc" data-k="${r._k}"><div class="nc1"><span class="nsq">${i+1}</span><div class="nin"><b>${esc(r['الاسم الكامل'])}</b><small>${esc(r['الرتبة'])}${r['الرتبة']?' · ':''}${esc(r['الفئة']||'بدون وجبة')}${e?' · حتى '+fmtD(e):''}</small></div>${tag?`<span class="ntg">${tag}</span>`:''}</div><div class="nc2">${selH(r)}${k==='leave'?`<button class="nbk ext" data-a="lvx">تمديد</button>`:''}${k!=='present'?`<button class="nbk" data-a="bk">${ic('present')} موجود</button>`:''}</div></div>`};
@@ -509,7 +524,8 @@ function renderArch(){const ks=Object.keys(ARCH).sort().reverse(),today=dstr();
  $('#aL').innerHTML=ks.length?ks.map(k=>{const a=ARCH[k].rows,n=a.length,S=a.filter(r=>away(r[4])).length,dd=new Date(k+'T12:00:00');
   return `<div class="ac" data-d="${k}"><div class="ach"><b>${dd.toLocaleDateString('ar-IQ',{weekday:'long'})} ${fmtD(k)}</b>${k===today?'<em class="tg1">اليوم · جارٍ</em>':ARCH[k].fill?'<em class="tg2">تلقائي</em>':''}</div><div class="acs"><span>القوة <b>${n}</b></span><span>الموجود <b>${n-S}</b></span><span>المتفرقة <b>${S}</b></span></div><div class="aca"><button class="btn" data-ar="sheet">${ic('sheet')} الكشف</button><button class="btn" data-ar="report">${ic('file')} التقرير</button><button class="btn dng" data-ar="del">${ic('trash')}</button></div></div>`}).join(''):`<div class="nem">${ic('archive')}<b>لا توجد مواقف مؤرشفة بعد</b><small>تُحفظ تلقائياً كل يوم</small></div>`}
 function openArch(){renderArch();$('#dA').showModal()}
-function viewArch(k,mode){$('#dA').close();pvArch=k;pvFromArch=true;openPv(mode)}
+let pvArch=null,pvFromArch=false;
+function viewArch(k,mode){$('#dA').close();pvArch=k;pvFromArch=true;if(window.RosterPrint)RosterPrint.openPv(mode==='report'?'all':mode)}
 
 function readPGForm(){return {orient:$('#kO').value,m:Math.max(0,Math.min(30,+$('#kM').value||0)),fs:$('#kFm').value==='m'?Math.max(5,Math.min(20,+$('#kFv').value||10)):0,pages:+$('#kP').value,cols:+$('#kC').value,wr:Math.max(0,Math.min(45,+$('#kWr').value||0)),wn:Math.max(0,Math.min(90,+$('#kWn').value||0)),nfit:$('#kNf').checked?'s':'c'}}
 function updKInfo(){const box=$('#kInfo');if(!box)return;try{const L=makeDoc(readPGForm()).L;
@@ -518,9 +534,9 @@ function updKInfo(){const box=$('#kInfo');if(!box)return;try{const L=makeDoc(rea
 function openPgSet(){$('#kO').value=PG.orient;$('#kM').value=PG.m;$('#kFm').value=PG.fs>0?'m':'a';$('#kFv').value=PG.fs>0?PG.fs:10;$('#kP').value=String(PG.pages||1);$('#kC').value=String(PG.cols||0);$('#kWr').value=PG.wr||0;$('#kWn').value=PG.wn||0;$('#kNf').checked=PG.nfit!=='c';kFs();updKInfo();$('#dK').showModal()}
 const kFs=()=>{$('#kFw').style.visibility=$('#kFm').value==='m'?'visible':'hidden';updKInfo()};
 $('#kFm').onchange=kFs;['kO','kM','kP','kC','kWr','kWn','kFv','kNf'].forEach(id=>{const el=$('#'+id);if(el){el.oninput=updKInfo;el.onchange=updKInfo}});
-$('#pvSet').onclick=openPgSet;$('#bAr').onclick=openArch;
-$('#fK').onsubmit=()=>{PG=readPGForm();savePG();renderDoc()};
-$('#kRs').onclick=()=>{PG={orient:'p',m:10,pages:1,fs:0,cols:0,wr:0,wn:0,nfit:'s'};savePG();$('#dK').close();renderDoc();toast('تمت إعادة الإعدادات')};
+$('#bAr').onclick=openArch;
+$('#fK').onsubmit=()=>{PG=readPGForm();savePG();if(window.RosterPrint)RosterPrint.renderDoc()};
+$('#kRs').onclick=()=>{PG={orient:'p',m:10,pages:1,fs:0,cols:0,wr:0,wn:0,nfit:'s'};savePG();$('#dK').close();if(window.RosterPrint)RosterPrint.renderDoc();toast('تمت إعادة الإعدادات')};
 let _sk;function snack(msg,snap){const b=$('#snk');$('#snm').textContent=msg;b.hidden=false;clearTimeout(_sk);_sk=setTimeout(()=>b.hidden=true,7000);
  $('#snu').onclick=()=>{rows=JSON.parse(snap);b.hidden=true;save();render();toast('تم التراجع')}}
 let exK=null;
@@ -545,7 +561,7 @@ const readSig=()=>[...document.querySelectorAll('#gL .gc')].map(c=>{const o={};c
 function openSig(){$('#gOn').checked=SIG.on;$('#gL').innerHTML=gHtml(SIG.list);$('#dG').showModal()}
 $('#pvSig').onclick=openSig;
 $('#gAdd').onclick=()=>{const l=readSig();if(l.length>=4){toast('الحد الأقصى 4 توقيعات');return}l.push({pos:'',rank:'',name:'',date:''});$('#gL').innerHTML=gHtml(l)};
-$('#fG').onsubmit=()=>{SIG={on:$('#gOn').checked,list:readSig()};saveSig();if(!$('#pv').hidden)renderDoc();toast('تم حفظ التوقيع')};
+$('#fG').onsubmit=()=>{SIG={on:$('#gOn').checked,list:readSig()};saveSig();if(!$('#pv').hidden&&window.RosterPrint)RosterPrint.renderDoc();toast('تم حفظ التوقيع')};
 const mg=()=>{const t=qm.trim().toLowerCase();return rows.filter(r=>(!mc||(mc==='__none'?!SH.includes(r['الفئة']):r['الفئة']===mc))&&(!t||[r.ID,r['الرتبة'],r['الاسم الكامل'],r['الملاحظات']].some(v=>String(v).toLowerCase().includes(t))))};
 function moveTo(r){qK=r._k;const v=mg(),i=v.indexOf(r),q=$('#qV');
  $('#qN').textContent=(r['الرتبة']+' '+r['الاسم الكامل']).trim();$('#qC').textContent=`رقمه الحالي ${i+1} من ${v.length} — القائمة: ${mc===''?'الكل':mc==='__none'?'بدون وجبة':mc}`;
@@ -575,7 +591,7 @@ let _exitAt=0;
 function handleBack(){
  const dlgs=[...document.querySelectorAll('dialog[open]')];
  if(dlgs.length){dlgs[dlgs.length-1].close();return true}
- if(!$('#pv').hidden){closePv();return true}
+ if(!$('#pv').hidden&&window.RosterPrint){RosterPrint.closePv();return true}
  if(exK!==null){exK=null;document.querySelectorAll('.mpc.ex').forEach(x=>x.classList.remove('ex'));return true}
  if(view!=='d'){setView('d',false);return true}
  if(q||qm){q='';qm='';$('#q').value='';$('#qm').value='';render();return true}
@@ -609,6 +625,19 @@ $('#fRs').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
   if(confirm(`استعادة ${d.length} منتسب واستبدال البيانات الحالية؟`)){rows=d;if(j.sig&&Array.isArray(j.sig.list)){SIG=j.sig;saveSig()}if(j.arch&&typeof j.arch==='object'){ARCH=j.arch;archSave()}save();render();toast('تمت الاستعادة')}}catch(_){alert('الملف غير صالح.')}};
 
 
+function dlBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+window.RosterHost={
+ get rows(){return rows},
+ get sel(){return sel},
+ get dateOv(){return dateOv},
+ get pvArch(){return pvArch},
+ set pvArch(v){pvArch=v},
+ get pvFromArch(){return pvFromArch},
+ set pvFromArch(v){pvFromArch=v},
+ get ARCH(){return ARCH},
+ get SIG(){return SIG},
+ SH,$,toast,lsSet,away,noteOf,LET,fmtD,dstr,arcRows,renderArch,CAP,nativeShare
+};
 try{rows=norm(JSON.parse(localStorage.getItem('roster_rows')||'[]'))}catch(e){rows=[]}
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 archFill();render();setHH();if(localStorage.getItem('roster_dirty')){setSync(navigator.onLine===false?'wait':'busy');push()}else pull(false);if(document.fonts)document.fonts.ready.then(render);
